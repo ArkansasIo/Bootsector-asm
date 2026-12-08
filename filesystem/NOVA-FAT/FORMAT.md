@@ -20,3 +20,5 @@ These are custom formats. Each uses a fixed-width little-endian allocation-table
 The header contains a magic identifier, version, flags, total sectors, FAT offset/size, root cluster, data offset, sector geometry, cluster count, and volume ID.
 
 These formats are intended for OS/filesystem research and emulation; they are not standardized FAT implementations.
+
+Byte-level offsets for the header, FAT and directory entries: [ON_DISK_LAYOUT.md](ON_DISK_LAYOUT.md).

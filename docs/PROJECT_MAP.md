@@ -16,9 +16,10 @@ A directory map and overview of the existing bootloader prototype.
 | `firmware/` | BIOS includes and read-only CMOS/RTC demos |
 | `asm/lib/` | Console, CHS disk, hex, keyboard and memory helpers |
 | `examples/` | Library and macro/object-style examples, scripted menu data |
+| `filesystem/` | NOVA-FAT format specifications (not yet used at boot) |
 | `config/` | Application and boot defaults |
 | `scripts/` | Build, lint and Tkinter IDE |
-| `tools/` | Host-side test-image builder |
+| `tools/` | Host-side MBR and NOVA-FAT image builders, NOVA-FAT inspector |
 | `api/`, `app/web/` | Localhost JSON API and browser control center |
 | `tests/` | Image verifier and API tests |
 | `docs/` | Architecture, ABI, API and user guides |
@@ -31,6 +32,7 @@ A directory map and overview of the existing bootloader prototype.
 - `make verify`: validate image size, signature and layout.
 - `make lint config-lint`: validate menu/configuration data.
 - `make mbr-image`: create the emulator-only MBR test image.
+- `make nova-fat` / `make nova-fat-check`: build and validate the seven NOVA-FAT sample images.
 - `make ide`: launch the Tkinter editor.
 - `make app`: launch the local dashboard/API.
 
