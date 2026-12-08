@@ -51,6 +51,7 @@ Open `http://127.0.0.1:8765`. Use `python3 app.py --no-browser` to suppress brow
 - `os/kernel.asm` — separate real-mode kernel demo, not yet loaded by Stage 2
 - `scripts/` — assembly IDE, build scripts, and linters
 - `api/` and `app/web/` — localhost-only dashboard/API
+- `filesystem/` — experimental NOVA-FAT specifications (`make nova-fat-check`)
 - `tests/` — image verification and unit tests
 - `docs/PROJECT_MAP.md` — project structure and runtime map
 - `docs/BOOT_SECTOR_NOTES.md` — boot contract, image layout, and validation
@@ -62,3 +63,7 @@ The source language is NASM x86 assembly. Host-side tooling uses Python; project
 This is an educational prototype, not a replacement BIOS or installable general-purpose OS. Stage 2 uses a fixed eight-sector CHS load and the standalone kernel is not yet integrated. JSON profiles describe application defaults; they do not change live firmware settings. CMOS writes and physical disk writes are disabled. Test generated images in QEMU, not on physical disks.
 
 More detail: [Architecture](docs/ARCHITECTURE.md) · [Boot flow](docs/BOOT_FLOW.md) · [API reference](docs/API_REFERENCE.md) · [Roadmap](docs/ROADMAP.md).
+
+## License
+
+Released under the [MIT License](LICENSE).

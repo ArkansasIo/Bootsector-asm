@@ -29,3 +29,11 @@ The higher-width formats use fixed-width little-endian cluster pointers. Their t
 ## Boot integration
 
 The existing BIOS bootstrap remains the boot entry point. The next production step is a filesystem-aware loader that locates `KERNEL.BIN` by parsing the selected filesystem rather than using fixed-sector loading.
+
+## Specification and tools
+
+- On-disk layout: [filesystem/NOVA-FAT/ON_DISK_LAYOUT.md](../filesystem/NOVA-FAT/ON_DISK_LAYOUT.md)
+- Generator: `tools/make_nova_fat.py`; inspector and extractor: `tools/inspect_nova_fat.py`
+- `make nova-fat-check` builds all seven images and validates them; `tests/test_nova_fat.py` covers round-trips and corruption cases.
+
+Note: the FAT32 variant currently uses the NOVA header, not a Microsoft FAT32 BPB, so standard FAT tools will not mount it.

@@ -16,11 +16,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y nasm make python3 python3-tk
       - name: Validate Python sources
-        run: python3 -m py_compile scripts/build.py scripts/menu_lint.py scripts/config_lint.py scripts/asm_ide.py app.py api/server.py tests/test_app_api.py tests/test_project_structure.py
+        run: python3 -m py_compile scripts/build.py scripts/menu_lint.py scripts/config_lint.py scripts/asm_ide.py app.py api/server.py tests/test_app_api.py tests/test_project_structure.py tools/make_nova_fat.py tools/inspect_nova_fat.py tests/test_nova_fat.py
       - name: Test local app API
         run: python3 -m unittest discover -s tests -p 'test_app_api.py'
       - name: Test project contracts
         run: python3 -m unittest discover -s tests -p 'test_project_structure.py'
+      - name: Test NOVA-FAT tools
+        run: python3 -m unittest discover -s tests -p 'test_nova_fat.py'
       - name: Assemble declared targets
         run: python3 scripts/build.py
       - name: Validate configuration
@@ -31,3 +33,5 @@ jobs:
         run: make image
       - name: Verify floppy image
         run: make verify
+      - name: Build and validate NOVA-FAT images
+        run: make nova-fat-check

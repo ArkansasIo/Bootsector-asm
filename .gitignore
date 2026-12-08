@@ -2,3 +2,4 @@ build/*.bin
 build/*.img
 __pycache__/
 *.log
+build/KERNEL.BIN

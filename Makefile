@@ -12,7 +12,7 @@ LIB_DEMO := $(BUILD)/library-demo.bin
 OOP_DEMO := $(BUILD)/oop-counter.bin
 IMAGE := $(BUILD)/floppy.img
 
-.PHONY: all components image run verify mbr-image lint config-lint scripted-build oop-demo ide app clean
+.PHONY: all components image run verify unit-tests mbr-image nova-fat nova-fat-check lint config-lint scripted-build oop-demo ide app clean
 all: image
 
 $(BUILD):
@@ -70,6 +70,15 @@ unit-tests:
 mbr-image: components
 	$(PYTHON) tools/make_mbr_image.py
 
+NOVA_FAT_BITS := 32 64 96 128 256 512 1024
+
+nova-fat: | $(BUILD)
+	for bits in $(NOVA_FAT_BITS); do $(PYTHON) tools/make_nova_fat.py $$bits || exit 1; done
+
+nova-fat-check: nova-fat
+	for bits in $(NOVA_FAT_BITS); do $(PYTHON) tools/inspect_nova_fat.py $(BUILD)/nova-fat$$bits.img > /dev/null || exit 1; done
+	@echo "All NOVA-FAT images validated."
+
 scripted-build:
 	$(PYTHON) scripts/build.py
 
@@ -89,4 +98,4 @@ oop-demo: $(OOP_DEMO)
 	@echo "Built standalone demo at $(OOP_DEMO); it needs a loader to execute."
 
 clean:
-	rm -f $(BOOT) $(STAGE2) $(MBR) $(VBR_MBR) $(KERNEL) $(CMOS) $(RTC_DEMO) $(LIB_DEMO) $(OOP_DEMO) $(IMAGE) $(BUILD)/mbr-test.img
+	rm -f $(BOOT) $(STAGE2) $(MBR) $(VBR_MBR) $(KERNEL) $(CMOS) $(RTC_DEMO) $(LIB_DEMO) $(OOP_DEMO) $(IMAGE) $(BUILD)/mbr-test.img $(BUILD)/nova-fat*.img
